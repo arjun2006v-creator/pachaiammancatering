@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ brand_name }}</title>
+    <meta name="description"
+        content="Luxury catering services by Sri Pachaiamman Catering Service for weddings, corporate events, family functions, and premium celebrations." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container nav-wrap">
+            <div class="brand">
+                <span class="brand-mark">SP</span>
+                <div>
+                    <span class="brand-name">{{ brand_name }}</span>
+                    <small>Luxury Catering & Events</small>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#menu">Menu</a>
+                <a href="#packages">Packages</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn btn-primary">Book Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source
+                    src="https://www.shutterstock.com/shutterstock/videos/1068491015/preview/stock-footage-bucket-full-of-sambar-with-many-idli-or-idly-on-banana-leaf-in-background-popular-south-indian.webm"
+                    type="video/webm" />
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <p class="eyebrow">Curated culinary experiences</p>
+                <h1>Where grand celebrations meet exquisite flavors.</h1>
+                <p class="lead">
+                    Sri Pachaiamman Catering Service brings premium hospitality, authentic recipes,
+                    and refined presentation to weddings, corporate events, and festive gatherings.
+                </p>
+                <div class="cta-row">
+                    <a href="#packages" class="btn btn-primary">Explore Packages</a>
+                    <a href="#services" class="btn btn-secondary">Our Services</a>
+                </div>
+                <div class="hero-badges">
+                    <span>Morning Tiffin</span>
+                    <span>Traditional Lunch</span>
+                    <span>Night Menu Feast</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="container two-col">
+                <div class="about-copy">
+                    <p class="eyebrow accent">About us</p>
+                    <h2>Crafting memorable moments through gourmet hospitality.</h2>
+                    <p>
+                        We blend elegance, tradition, and culinary mastery to deliver unforgettable dining experiences.
+                        From intimate family functions to large-scale celebrations, our team ensures every detail
+                        reflects
+                        luxury, warmth, and precision.
+                    </p>
+                    <ul class="feature-list">
+                        {% for item in highlights %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <div class="card-glow"></div>
+                    <div class="mini-panel">
+                        <span>Signature standard</span>
+                        <strong>Luxury dining experience</strong>
+                    </div>
+                    <div class="stats-grid">
+                        {% for stat in stats %}
+                        <div class="stat-box">
+                            <strong>{{ stat.value }}</strong>
+                            <span>{{ stat.label }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services section" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow accent">What we offer</p>
+                    <h2>Tailored catering for every celebration.</h2>
+                </div>
+                <div class="service-grid">
+                    {% for service in services %}
+                    <article class="service-card">
+                        <div class="service-icon">{{ service.icon }}</div>
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery section" id="gallery">
+            <div class="container">
+                <div class="section-heading center">
+                    <p class="eyebrow accent">Our gallery</p>
+                    <h2>Moments crafted with elegance and taste.</h2>
+                </div>
+                <div class="gallery-grid">
+                    {% for item in gallery %}
+                    <figure class="gallery-item">
+                        <img src="{{ item.image }}" alt="{{ item.title }}" />
+                        <figcaption>{{ item.title }}</figcaption>
+                    </figure>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section section" id="menu">
+            <div class="container">
+                <div class="section-heading center">
+                    <p class="eyebrow accent">Signature menu</p>
+                    <h2>Traditional Tamil favourites for morning and night.</h2>
+                </div>
+                <div class="menu-grid">
+                    <article class="menu-card">
+                        <div class="menu-header">
+                            <span class="menu-tag">Morning Tiffin</span>
+                            <h3>Breakfast delights</h3>
+                        </div>
+                        <ul>
+                            {% for item in morning_menu %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+
+                    <article class="menu-card accent-card">
+                        <div class="menu-header">
+                            <span class="menu-tag">Night Menu</span>
+                            <h3>Authentic Tamil feast</h3>
+                        </div>
+                        <ul>
+                            {% for item in night_menu %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="packages section alt-panel" id="packages">
+            <div class="container">
+                <div class="section-heading center">
+                    <p class="eyebrow accent">Premium packages</p>
+                    <h2>Authentic Tamil menus for every occasion.</h2>
+                </div>
+                <div class="package-grid">
+                    {% for package in packages %}
+                    <article class="package-card">
+                        <div class="package-top">
+                            <span class="pill">Popular</span>
+                            <h3>{{ package.name }}</h3>
+                        </div>
+                        <p class="price">{{ package.price }}</p>
+                        <ul>
+                            {% for detail in package.details %}
+                            <li>{{ detail }}</li>
+                            {% endfor %}
+                        </ul>
+                        <a href="#contact" class="btn btn-primary full">Customize</a>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="experience section">
+            <div class="container experience-wrap">
+                <div class="experience-copy">
+                    <p class="eyebrow accent">Our promise</p>
+                    <h2>Luxury service, authentic taste, and flawless hospitality.</h2>
+                    <p>
+                        We focus on the details that make celebrations unforgettable — from menu curation and live
+                        stations
+                        to elegant buffet layouts and warm guest service.
+                    </p>
+                </div>
+                <div class="experience-boxes">
+                    <div>
+                        <strong>Elegant plating</strong>
+                        <span>Exquisite presentation for every dish</span>
+                    </div>
+                    <div>
+                        <strong>Fresh ingredients</strong>
+                        <span>Quality sourcing with authentic flavors</span>
+                    </div>
+                    <div>
+                        <strong>Guest-focused service</strong>
+                        <span>Thoughtful hospitality from start to finish</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container footer-wrap">
+            <div>
+                <p class="eyebrow accent">Contact</p>
+                <h3>{{ brand_name }}</h3>
+                <p>Luxury catering for weddings, corporate events, and festive celebrations.</p>
+            </div>
+            <div class="contact-box">
+                <p>📍 Villupuram,Gingee & Surrounding Areas</p>
+                <p>📞 +91 9751535788</p>
+                <p>✉️ vvadivel1980.v@gmail.com</p>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            <div class="container">
+                <span>© 2026 {{ brand_name }}. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <a class="whatsapp-float"
+        href="https://wa.me/919751535788?text=Hello%20Sri%20Pachaiamman%20Catering%20Service%2C%20I%20would%20like%20to%20book%20a%20catering%20service."
+        target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+        WhatsApp
+    </a>
+</body>
+
+</html>
