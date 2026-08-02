@@ -25,14 +25,26 @@
                     <small>Luxury Catering & Events</small>
                 </div>
             </div>
-            <nav class="main-nav">
+            <nav class="main-nav" aria-label="Main navigation">
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
                 <a href="#menu">Menu</a>
                 <a href="#packages">Packages</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <a href="#contact" class="btn btn-primary">Book Now</a>
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="#contact" class="btn btn-primary desktop-cta">Book Now</a>
+        </div>
+        <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#menu">Menu</a>
+            <a href="#packages">Packages</a>
+            <a href="#contact">Contact</a>
         </div>
     </header>
 
@@ -248,6 +260,25 @@
         target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
         WhatsApp
     </a>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (navToggle && mobileMenu) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    </script>
 </body>
 
 </html>
