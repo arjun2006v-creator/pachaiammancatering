@@ -32,17 +32,17 @@ services = [
 packages = [
     {
         "name": "Morning Tiffin Special",
-        "price": "₹499 / plate",
+        "price": "₹2000 /  1000 members",
         "details": ["Idly with sambar", "Poori with masala", "Pongal", "Vada", "Chutney and filter coffee"]
     },
     {
         "name": "Traditional Tamil Lunch",
-        "price": "₹699 / plate",
+        "price": "₹3000 / 1000 members",
         "details": ["White rice", "Sambar", "Rasam", "Karakuzhambu", "Poriyal and appalam"]
     },
     {
         "name": "Premium Family Feast",
-        "price": "₹899 / plate",
+        "price": "₹2000 / 1000 members",
         "details": ["Vegetable briyani", "Chicken briyani", "Curd rice", "Veg curry", "Dessert and side dishes"]
     },
 ]
@@ -62,20 +62,20 @@ highlights = [
 
 gallery = [
     {
-        "title": "Royal Wedding Setup",
-        "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+        "title": "Banana Leaf Feast",
+        "image": "https://images.unsplash.com/photo-1625398407796-82650a8c135f?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?auto=format&fit=crop&w=900&q=80"
     },
     {
-        "title": "Elegant Buffet Service",
-        "image": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80"
+        "title": "Idli with Sambar",
+        "image": "https://i.pinimg.com/1200x/d5/cd/da/d5cdda22f2061de591b048b67bbf0e67.jpg?auto=format&fit=crop&w=900&q=80"
     },
     {
-        "title": "Corporate Dining Experience",
-        "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
+        "title": "Chicken Biryani",
+        "image": "https://i.pinimg.com/1200x/1b/a2/8d/1ba28d6a4c5c68d01ad81981f45ea725.jpg?auto=format&fit=crop&w=900&q=80"
     },
     {
-        "title": "Traditional Feast",
-        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+        "title": "South Indian Platter",
+        "image": "https://i.pinimg.com/736x/1a/1c/41/1a1c419b8c6faab1fa450591ecbe90bf.jpg?auto=format&fit=crop&w=900&q=80"
     },
 ]
 
